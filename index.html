@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameStear | One World. Endless Games.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #071426;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 6%;
+  border-bottom: 1px solid #19334e;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg,#fff,#00d9ff,#9345ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+nav a {
+  color: #dce8f5;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+.hero {
+  text-align: center;
+  padding: 85px 20px 65px;
+  background: radial-gradient(ellipse at top,#123b69,#071426 70%);
+}
+
+.hero h1 {
+  font-size: clamp(35px,7vw,65px);
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: #00d9ff;
+}
+
+.hero p {
+  color: #b9c9dc;
+  font-size: 17px;
+  margin-bottom: 28px;
+}
+
+.search {
+  max-width: 500px;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #245276;
+  background: #10243a;
+  color: white;
+  font-size: 15px;
+}
+
+section {
+  padding: 35px 6%;
+}
+
+.section-title {
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category {
+  padding: 13px 19px;
+  border: 1px solid #245276;
+  background: #10243a;
+  border-radius: 10px;
+  color: white;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 18px;
+}
+
+.game {
+  background: #10243a;
+  border: 1px solid #1c4263;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+  border-color: #00d9ff;
+}
+
+.game-art {
+  height: 115px;
+  display: grid;
+  place-items: center;
+  font-size: 43px;
+  background: linear-gradient(135deg,#124c75,#442477);
+}
+
+.game h3 {
+  padding: 13px;
+  font-size: 16px;
+}
+
+.game p {
+  padding: 0 13px 15px;
+  color: #aabbd0;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 35px;
+  border-top: 1px solid #19334e;
+  color: #91a5bd;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 65px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">GAMESTEAR</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#games">Games</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>Welcome to <span>GameStear</span></h1>
+  <p>One World. Endless Games.</p>
+  <input class="search" type="search"
+  placeholder="Search your favourite games...">
+</section>
+
+<section id="categories">
+  <h2 class="section-title">Explore Categories</h2>
+  <div class="categories">
+    <div class="category">⚔️ Action</div>
+    <div class="category">🏎️ Racing</div>
+    <div class="category">⚽ Sports</div>
+    <div class="category">🧩 Puzzle</div>
+    <div class="category">🗺️ Adventure</div>
+    <div class="category">🎯 Arcade</div>
+  </div>
+</section>
+
+<section id="games">
+  <h2 class="section-title">Featured Games</h2>
+  <div class="games">
+    <article class="game">
+      <div class="game-art">🏎️</div>
+      <h3>Speed Racing</h3>
+      <p>Racing • Demo card</p>
+    </article>
+
+    <article class="game">
+      <div class="game-art">⚔️</div>
+      <h3>Battle Arena</h3>
+      <p>Action • Demo card</p>
+    </article>
+
+    <article class="game">
+      <div class="game-art">🧩</div>
+      <h3>Brain Quest</h3>
+      <p>Puzzle • Demo card</p>
+    </article>
+
+    <article class="game">
+      <div class="game-art">⚽</div>
+      <h3>Football Stars</h3>
+      <p>Sports • Demo card</p>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 GameStear. All rights reserved.</p>
+  <p>One World. Endless Games.</p>
+</footer>
+
+</body>
+</html>
