@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#071426">
 <title>GameStear — One World. Endless Games.</title>
 
@@ -16,19 +17,12 @@
   --muted:#9db1ca;
   --border:#284965;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
+* {box-sizing:border-box;margin:0;padding:0}
 body {
   background:var(--bg);
   color:var(--white);
   font-family:Arial,sans-serif;
 }
-
 button,input {font:inherit}
 button {cursor:pointer}
 
@@ -45,7 +39,6 @@ header {
   align-items:center;
   gap:15px;
 }
-
 .brand {
   display:flex;
   align-items:center;
@@ -54,37 +47,25 @@ header {
   font-weight:900;
   letter-spacing:1px;
 }
-
 .symbol {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
+  width:38px;height:38px;
+  display:grid;place-items:center;
   border:2px solid var(--cyan);
   border-radius:11px;
-  color:white;
-  font-size:23px;
+  color:white;font-size:23px;
   box-shadow:0 0 15px #00d9ff44;
 }
-
 .brand-name {
   background:linear-gradient(90deg,#fff,var(--cyan),var(--purple));
   -webkit-background-clip:text;
   color:transparent;
 }
-
-nav {
-  display:flex;
-  align-items:center;
-  gap:18px;
-}
-
+nav {display:flex;align-items:center;gap:18px}
 nav a {
   color:#d5e3f3;
   text-decoration:none;
   font-size:14px;
 }
-
 .site-fullscreen {
   padding:9px 12px;
   border:1px solid var(--border);
@@ -92,7 +73,6 @@ nav a {
   color:var(--cyan);
   background:var(--panel);
 }
-
 .hero {
   text-align:center;
   padding:75px 20px 65px;
@@ -100,7 +80,6 @@ nav a {
     radial-gradient(ellipse at 50% 0%,#174b78,transparent 65%),
     linear-gradient(180deg,#0a1c33,var(--bg));
 }
-
 .tag {
   display:inline-block;
   padding:9px 17px;
@@ -111,30 +90,22 @@ nav a {
   letter-spacing:1px;
   margin-bottom:22px;
 }
-
 .hero h1 {
   font-size:clamp(38px,7vw,68px);
   line-height:1.12;
   margin-bottom:18px;
 }
-
 .gradient {
   background:linear-gradient(90deg,var(--cyan),var(--purple));
   -webkit-background-clip:text;
   color:transparent;
 }
-
 .hero p {
   color:var(--muted);
   margin-bottom:28px;
   font-size:17px;
 }
-
-.search-box {
-  max-width:550px;
-  margin:auto;
-}
-
+.search-box {max-width:550px;margin:auto}
 .search-box input {
   width:100%;
   padding:17px 20px;
@@ -144,25 +115,16 @@ nav a {
   border-radius:13px;
   outline:none;
 }
-
 section {padding:30px 5%}
-
 .section-head {
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:20px;
 }
-
 .section-head h2 {font-size:23px}
 .section-head span {color:var(--cyan);font-size:12px}
-
-.categories {
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-}
-
+.categories {display:flex;flex-wrap:wrap;gap:10px}
 .category {
   padding:12px 17px;
   border-radius:11px;
@@ -170,25 +132,21 @@ section {padding:30px 5%}
   background:var(--panel);
   border:1px solid var(--border);
 }
-
 .category.active {
   border-color:var(--cyan);
   color:var(--cyan);
 }
-
 .game-grid {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
   gap:16px;
 }
-
 .game-card {
   background:var(--panel);
   border:1px solid #203f5d;
   border-radius:15px;
   overflow:hidden;
 }
-
 .game-art {
   height:135px;
   display:grid;
@@ -196,11 +154,9 @@ section {padding:30px 5%}
   font-size:55px;
   background:linear-gradient(140deg,#12517a,#402475);
 }
-
 .game-info {padding:14px}
 .game-info h3 {margin-bottom:8px;font-size:16px}
 .game-info p {color:var(--muted);font-size:12px;margin-bottom:13px}
-
 .play-button {
   width:100%;
   border:0;
@@ -210,13 +166,7 @@ section {padding:30px 5%}
   background:linear-gradient(90deg,var(--cyan),#6d8cff);
   font-weight:bold;
 }
-
-.empty {
-  display:none;
-  color:var(--muted);
-  padding:25px 0;
-}
-
+.empty {display:none;color:var(--muted);padding:25px 0}
 footer {
   text-align:center;
   padding:35px 15px;
@@ -226,7 +176,7 @@ footer {
   line-height:2;
 }
 
-/* Full-screen game player */
+/* GAME PLAYER */
 
 .player {
   position:fixed;
@@ -239,39 +189,26 @@ footer {
   height:100%;
   height:100dvh;
 }
-
 .player.open {display:flex;flex-direction:column}
-
 .player-bar {
-  height:54px;
-  min-height:54px;
-  padding:0 14px;
+  height:48px;
+  min-height:48px;
+  padding:0 12px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   background:#09182a;
   border-bottom:1px solid #1e3b59;
-  z-index:2;
 }
-
-.player-title {
-  font-weight:bold;
-  font-size:15px;
-}
-
-.player-tools {
-  display:flex;
-  gap:8px;
-}
-
+.player-title {font-weight:bold;font-size:14px}
+.player-tools {display:flex;gap:7px}
 .player-tools button {
-  padding:8px 12px;
+  padding:7px 11px;
   border-radius:8px;
   border:1px solid var(--border);
   background:var(--panel);
   color:white;
 }
-
 .game-area {
   flex:1;
   min-height:0;
@@ -280,35 +217,28 @@ footer {
   background:#071426;
   touch-action:none;
 }
-
 #gameCanvas {
   display:block;
   width:100%;
   height:100%;
   touch-action:none;
 }
-
 .game-hud {
   position:absolute;
-  top:12px;
-  left:12px;
-  right:12px;
+  top:10px;left:10px;right:10px;
   display:flex;
   justify-content:space-between;
-  align-items:center;
+  gap:7px;
   pointer-events:none;
-  gap:10px;
 }
-
 .hud-item {
-  background:#061426d9;
+  background:#061426df;
   border:1px solid #32617d;
-  padding:9px 12px;
+  padding:8px 10px;
   border-radius:9px;
   color:white;
-  font-size:13px;
+  font-size:12px;
 }
-
 .game-message {
   position:absolute;
   inset:0;
@@ -319,26 +249,20 @@ footer {
   text-align:center;
   padding:20px;
 }
-
 .message-panel {
-  width:min(340px,90%);
+  width:min(350px,94%);
   padding:25px;
   border:1px solid #32617d;
   border-radius:18px;
   background:#10243bf2;
+  box-shadow:0 15px 50px #0008;
 }
-
-.message-panel h2 {
-  font-size:27px;
-  margin-bottom:12px;
-}
-
+.message-panel h2 {font-size:27px;margin-bottom:12px}
 .message-panel p {
   color:var(--muted);
   line-height:1.6;
   margin-bottom:18px;
 }
-
 .action-button {
   padding:12px 22px;
   background:linear-gradient(90deg,var(--cyan),#8a4aff);
@@ -347,49 +271,30 @@ footer {
   color:#071426;
   font-weight:bold;
 }
-
 .secondary-button {
-  padding:11px 18px;
+  padding:11px 16px;
   background:#203c59;
   color:white;
   border:1px solid #42617d;
   border-radius:10px;
-  margin-left:6px;
+  margin-left:5px;
 }
-
 @media(max-width:600px) {
-  header {
-    flex-direction:column;
-    padding:12px;
-  }
-
+  header {flex-direction:column;padding:12px}
   nav {gap:13px}
   nav a {font-size:12px}
-
   .site-fullscreen {display:none}
-
   .hero {padding:65px 17px}
   section {padding:25px 16px}
-
   .game-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:12px;
   }
-
   .game-art {height:110px}
-
-  .player-bar {
-    height:44px;
-    min-height:44px;
-    padding:0 10px;
-  }
-
-  .player-title {font-size:13px}
-
-  .player-tools button {
-    padding:7px 10px;
-    font-size:12px;
-  }
+  .player-bar {height:42px;min-height:42px}
+  .player-title {font-size:12px}
+  .player-tools button {padding:6px 9px;font-size:11px}
+  .hud-item {font-size:10px;padding:7px 8px}
 }
 </style>
 </head>
@@ -401,114 +306,104 @@ footer {
     <div class="symbol">S</div>
     <div class="brand-name">GAMESTEAR</div>
   </div>
-
   <nav>
     <a href="#home">Home</a>
     <a href="#categories">Categories</a>
     <a href="#library">Games</a>
-    <button class="site-fullscreen" id="siteFullscreen">
-      ⛶ Fullscreen
-    </button>
+    <button class="site-fullscreen" id="siteFullscreen">⛶ Fullscreen</button>
   </nav>
 </header>
 
 <main>
-
-<div class="hero" id="home">
-  <div class="tag">WELCOME TO THE GAMING UNIVERSE</div>
-  <h1>Play Beyond<br><span class="gradient">Limits.</span></h1>
-  <p>One World. Endless Games.</p>
-
-  <div class="search-box">
-    <input id="search" type="search"
-      placeholder="Search your favourite games...">
-  </div>
-</div>
-
-<section id="categories">
-  <div class="section-head">
-    <h2>Explore Categories</h2>
-    <span>Discover more →</span>
+  <div class="hero" id="home">
+    <div class="tag">WELCOME TO THE GAMING UNIVERSE</div>
+    <h1>Play Beyond<br><span class="gradient">Limits.</span></h1>
+    <p>One World. Endless Games.</p>
+    <div class="search-box">
+      <input id="search" type="search"
+        placeholder="Search your favourite games...">
+    </div>
   </div>
 
-  <div class="categories">
-    <button class="category active" data-cat="All">🌍 All Games</button>
-    <button class="category" data-cat="Action">⚔️ Action</button>
-    <button class="category" data-cat="Racing">🏎️ Racing</button>
-    <button class="category" data-cat="Sports">⚽ Sports</button>
-    <button class="category" data-cat="Puzzle">🧩 Puzzle</button>
-    <button class="category" data-cat="Adventure">🗺️ Adventure</button>
-    <button class="category" data-cat="Arcade">🎯 Arcade</button>
-  </div>
-</section>
+  <section id="categories">
+    <div class="section-head">
+      <h2>Explore Categories</h2>
+      <span>Discover more →</span>
+    </div>
+    <div class="categories">
+      <button class="category active" data-cat="All">🌍 All Games</button>
+      <button class="category" data-cat="Action">⚔️ Action</button>
+      <button class="category" data-cat="Racing">🏎️ Racing</button>
+      <button class="category" data-cat="Sports">⚽ Sports</button>
+      <button class="category" data-cat="Puzzle">🧩 Puzzle</button>
+      <button class="category" data-cat="Adventure">🗺️ Adventure</button>
+      <button class="category" data-cat="Arcade">🎯 Arcade</button>
+    </div>
+  </section>
 
-<section id="library">
-  <div class="section-head">
-    <h2>Game Library</h2>
-    <span id="gameCount">6 Games</span>
-  </div>
+  <section id="library">
+    <div class="section-head">
+      <h2>Game Library</h2>
+      <span id="gameCount">6 Games</span>
+    </div>
 
-  <div class="game-grid" id="gameGrid">
+    <div class="game-grid" id="gameGrid">
+      <article class="game-card" data-name="Star Catcher" data-cat="Arcade">
+        <div class="game-art">⭐</div>
+        <div class="game-info">
+          <h3>Star Catcher</h3>
+          <p>Arcade • Playable</p>
+          <button class="play-button" onclick="openGame()">▶ Play Now</button>
+        </div>
+      </article>
 
-    <article class="game-card" data-name="Star Catcher" data-cat="Arcade">
-      <div class="game-art">⭐</div>
-      <div class="game-info">
-        <h3>Star Catcher</h3>
-        <p>Arcade • Playable</p>
-        <button class="play-button" onclick="openGame()">▶ Play Now</button>
-      </div>
-    </article>
+      <article class="game-card" data-name="Speed Racing" data-cat="Racing">
+        <div class="game-art">🏎️</div>
+        <div class="game-info">
+          <h3>Speed Racing</h3>
+          <p>Racing • Coming Soon</p>
+          <button class="play-button" onclick="comingSoon()">Coming Soon</button>
+        </div>
+      </article>
 
-    <article class="game-card" data-name="Speed Racing" data-cat="Racing">
-      <div class="game-art">🏎️</div>
-      <div class="game-info">
-        <h3>Speed Racing</h3>
-        <p>Racing • Coming Soon</p>
-        <button class="play-button" onclick="comingSoon()">Coming Soon</button>
-      </div>
-    </article>
+      <article class="game-card" data-name="Battle Arena" data-cat="Action">
+        <div class="game-art">⚔️</div>
+        <div class="game-info">
+          <h3>Battle Arena</h3>
+          <p>Action • Coming Soon</p>
+          <button class="play-button" onclick="comingSoon()">Coming Soon</button>
+        </div>
+      </article>
 
-    <article class="game-card" data-name="Battle Arena" data-cat="Action">
-      <div class="game-art">⚔️</div>
-      <div class="game-info">
-        <h3>Battle Arena</h3>
-        <p>Action • Coming Soon</p>
-        <button class="play-button" onclick="comingSoon()">Coming Soon</button>
-      </div>
-    </article>
+      <article class="game-card" data-name="Brain Quest" data-cat="Puzzle">
+        <div class="game-art">🧩</div>
+        <div class="game-info">
+          <h3>Brain Quest</h3>
+          <p>Puzzle • Coming Soon</p>
+          <button class="play-button" onclick="comingSoon()">Coming Soon</button>
+        </div>
+      </article>
 
-    <article class="game-card" data-name="Brain Quest" data-cat="Puzzle">
-      <div class="game-art">🧩</div>
-      <div class="game-info">
-        <h3>Brain Quest</h3>
-        <p>Puzzle • Coming Soon</p>
-        <button class="play-button" onclick="comingSoon()">Coming Soon</button>
-      </div>
-    </article>
+      <article class="game-card" data-name="Football Stars" data-cat="Sports">
+        <div class="game-art">⚽</div>
+        <div class="game-info">
+          <h3>Football Stars</h3>
+          <p>Sports • Coming Soon</p>
+          <button class="play-button" onclick="comingSoon()">Coming Soon</button>
+        </div>
+      </article>
 
-    <article class="game-card" data-name="Football Stars" data-cat="Sports">
-      <div class="game-art">⚽</div>
-      <div class="game-info">
-        <h3>Football Stars</h3>
-        <p>Sports • Coming Soon</p>
-        <button class="play-button" onclick="comingSoon()">Coming Soon</button>
-      </div>
-    </article>
-
-    <article class="game-card" data-name="Mystery World" data-cat="Adventure">
-      <div class="game-art">🌌</div>
-      <div class="game-info">
-        <h3>Mystery World</h3>
-        <p>Adventure • Coming Soon</p>
-        <button class="play-button" onclick="comingSoon()">Coming Soon</button>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="empty" id="empty">No games found.</p>
-</section>
-
+      <article class="game-card" data-name="Mystery World" data-cat="Adventure">
+        <div class="game-art">🌌</div>
+        <div class="game-info">
+          <h3>Mystery World</h3>
+          <p>Adventure • Coming Soon</p>
+          <button class="play-button" onclick="comingSoon()">Coming Soon</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty" id="empty">No games found.</p>
+  </section>
 </main>
 
 <footer>
@@ -517,13 +412,9 @@ footer {
   <p>© 2026 GameStear. All rights reserved.</p>
 </footer>
 
-<!-- Full-screen player -->
-
 <div class="player" id="player">
-
   <div class="player-bar">
     <div class="player-title">⭐ Star Catcher</div>
-
     <div class="player-tools">
       <button id="pauseButton">Ⅱ Pause</button>
       <button onclick="closeGame()">✕ Close</button>
@@ -531,58 +422,49 @@ footer {
   </div>
 
   <div class="game-area" id="gameArea">
-
     <canvas id="gameCanvas"></canvas>
 
     <div class="game-hud">
-      <div class="hud-item" id="scoreHud">⭐ Score: 0</div>
-      <div class="hud-item" id="livesHud">❤️ Lives: 3</div>
-      <div class="hud-item" id="levelHud">Level: 1</div>
+      <div class="hud-item" id="scoreHud">⭐ 0</div>
+      <div class="hud-item" id="coinHud">🪙 0</div>
+      <div class="hud-item" id="livesHud">❤️ 3</div>
+      <div class="hud-item" id="levelHud">Level 1</div>
     </div>
 
     <div class="game-message" id="gameMessage">
       <div class="message-panel">
         <h2 id="messageTitle">Star Catcher</h2>
         <p id="messageText">
-          Move your finger across the screen to catch falling stars.
-          On desktop, use Arrow Keys or A and D.
+          Catch stars, collect coins and avoid bombs!
+          Move your finger on mobile or use Arrow Keys on desktop.
         </p>
-        <button class="action-button" id="startButton">
-          ▶ Start Game
-        </button>
+        <button class="action-button" id="startButton">▶ Start Game</button>
       </div>
     </div>
-
   </div>
 </div>
 
 <script>
-/* -------------------------------
-   WEBSITE SEARCH AND CATEGORIES
--------------------------------- */
+/* GAMESTEAR WEBSITE SEARCH */
 
-const search = document.getElementById("search");
-const cards = [...document.querySelectorAll(".game-card")];
+const searchInput = document.getElementById("search");
+const gameCards = [...document.querySelectorAll(".game-card")];
 const categoryButtons = [...document.querySelectorAll(".category")];
 
 let selectedCategory = "All";
 
 function filterGames() {
-  const term = search.value.toLowerCase();
+  const term = searchInput.value.toLowerCase();
   let count = 0;
 
-  cards.forEach(card => {
+  gameCards.forEach(card => {
     const name = card.dataset.name.toLowerCase();
     const category = card.dataset.cat;
+    const visible = name.includes(term) &&
+      (selectedCategory === "All" || category === selectedCategory);
 
-    const show =
-      name.includes(term) &&
-      (selectedCategory === "All" ||
-       category === selectedCategory);
-
-    card.style.display = show ? "" : "none";
-
-    if(show) count++;
+    card.style.display = visible ? "" : "none";
+    if (visible) count++;
   });
 
   document.getElementById("empty").style.display =
@@ -592,99 +474,90 @@ function filterGames() {
     count + (count === 1 ? " Game" : " Games");
 }
 
-search.addEventListener("input",filterGames);
+searchInput.addEventListener("input", filterGames);
 
 categoryButtons.forEach(button => {
-  button.addEventListener("click",() => {
-    categoryButtons.forEach(b => b.classList.remove("active"));
+  button.addEventListener("click", () => {
+    categoryButtons.forEach(item => item.classList.remove("active"));
     button.classList.add("active");
     selectedCategory = button.dataset.cat;
     filterGames();
   });
 });
 
-/* -------------------------------
-   WEBSITE FULLSCREEN
--------------------------------- */
+/* WEBSITE FULLSCREEN — DESKTOP */
 
-document.getElementById("siteFullscreen")
-.addEventListener("click",async () => {
+document.getElementById("siteFullscreen").addEventListener("click", async () => {
   try {
-    if(!document.fullscreenElement) {
+    if (!document.fullscreenElement) {
       await document.documentElement.requestFullscreen();
     } else {
       await document.exitFullscreen();
     }
-  } catch(error) {
+  } catch (error) {
     alert("Fullscreen is not supported by this browser.");
   }
 });
 
-/* -------------------------------
-   GAME ENGINE
--------------------------------- */
+/* STAR CATCHER GAME SETUP */
 
 const player = document.getElementById("player");
 const gameArea = document.getElementById("gameArea");
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
-const message = document.getElementById("gameMessage");
+const gameMessage = document.getElementById("gameMessage");
 const startButton = document.getElementById("startButton");
+const pauseButton = document.getElementById("pauseButton");
 
-let width = 900;
+let width = 800;
 let height = 600;
-
 let running = false;
 let paused = false;
 let animationId = null;
 
 let score = 0;
+let coins = Number(localStorage.getItem("gs_coins") || 0);
 let lives = 3;
 let level = 1;
-let stars = [];
+let combo = 0;
+let best = Number(localStorage.getItem("gs_best") || 0);
 
+let objects = [];
+let particles = [];
 let lastSpawn = 0;
 let lastTime = 0;
+let targetX = 400;
 
-let targetX = 450;
-
-const basket = {
-  x:405,
-  y:520,
-  w:90,
-  h:18
-};
+const basket = {x:350,y:500,w:100,h:22};
 
 function resizeGame() {
   const rect = gameArea.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
 
-  width = Math.max(300,rect.width);
-  height = Math.max(300,rect.height);
+  width = rect.width;
+  height = rect.height;
 
-  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  canvas.width = Math.round(width*dpr);
-  canvas.height = Math.round(height*dpr);
-
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-
-  basket.y = height-65;
-  basket.x = Math.min(basket.x,width-basket.w);
-
+  basket.y = height - 65;
+  basket.x = Math.max(0, Math.min(width-basket.w, basket.x));
   drawGame();
 }
 
-window.addEventListener("resize",resizeGame);
+window.addEventListener("resize", resizeGame);
 
 function openGame() {
   player.classList.add("open");
   document.body.style.overflow = "hidden";
+  requestAnimationFrame(resizeGame);
 
-  resizeGame();
   showMessage(
-    "Star Catcher",
-    "Move your finger across the screen to catch stars. On desktop, use Arrow Keys or A and D.",
+    "⭐ Star Catcher",
+    "Catch stars, collect coins and avoid bombs! Mobile: move your finger. Desktop: use Arrow Keys or A and D.",
     "▶ Start Game"
   );
 }
@@ -699,86 +572,92 @@ function comingSoon() {
   alert("This game is coming soon to GameStear!");
 }
 
-function showMessage(title,text,buttonText) {
+function showMessage(title, text, buttonText) {
   document.getElementById("messageTitle").textContent = title;
   document.getElementById("messageText").textContent = text;
   startButton.textContent = buttonText;
-  message.style.display = "flex";
+  gameMessage.style.display = "flex";
 }
 
 function stopGame() {
   running = false;
   paused = false;
-
-  if(animationId) cancelAnimationFrame(animationId);
-
+  if (animationId !== null) cancelAnimationFrame(animationId);
   animationId = null;
+}
+
+function updateHUD() {
+  document.getElementById("scoreHud").textContent = "⭐ " + score;
+  document.getElementById("coinHud").textContent = "🪙 " + coins;
+  document.getElementById("livesHud").textContent = "❤️ " + lives;
+  document.getElementById("levelHud").textContent = "Level " + level;
 }
 
 function resetGame() {
   stopGame();
-
   score = 0;
   lives = 3;
   level = 1;
-  stars = [];
-  basket.x = width/2-basket.w/2;
+  combo = 0;
+  objects = [];
+  particles = [];
+  basket.x = width/2 - basket.w/2;
   targetX = basket.x;
-
+  lastSpawn = 0;
   updateHUD();
   drawGame();
 }
 
+/* Part 2 continues here — do not close this script yet. */
+</script>
+</body>
+</html>
+<script>
+/* GAME START — MAIN FIX */
+
 function startGame() {
   resetGame();
 
-  message.style.display = "none";
-  running = true;
+  gameMessage.style.display = "none";
+  pauseButton.textContent = "Ⅱ Pause";
 
-  lastSpawn = 0;
+  running = true;
+  paused = false;
   lastTime = performance.now();
 
-  animationId = requestAnimationFrame(loop);
+  animationId = requestAnimationFrame(gameLoop);
 }
 
-function updateHUD() {
-  document.getElementById("scoreHud").textContent =
-    "⭐ Score: " + score;
-
-  document.getElementById("livesHud").textContent =
-    "❤️ Lives: " + lives;
-
-  level = Math.floor(score/10)+1;
-
-  document.getElementById("levelHud").textContent =
-    "Level: " + level;
-}
+/* DRAW GAME BACKGROUND */
 
 function drawGame() {
-  ctx.clearRect(0,0,width,height);
+  if (!ctx || !width || !height) return;
 
-  const background = ctx.createLinearGradient(0,0,0,height);
-  background.addColorStop(0,"#12345b");
-  background.addColorStop(1,"#071426");
+  ctx.clearRect(0, 0, width, height);
+
+  const background = ctx.createLinearGradient(0, 0, 0, height);
+  background.addColorStop(0, "#153d69");
+  background.addColorStop(1, "#071426");
 
   ctx.fillStyle = background;
-  ctx.fillRect(0,0,width,height);
+  ctx.fillRect(0, 0, width, height);
 
-  /* Decorative stars */
+  // Background stars
+  for (let i = 0; i < 55; i++) {
+    const x = (i * 137) % width;
+    const y = (i * 79) % height;
 
-  ctx.fillStyle = "#ffffff55";
-
-  for(let i=0;i<35;i++) {
-    const x = (i*137)%Math.max(width,1);
-    const y = (i*79)%Math.max(height,1);
-    ctx.fillRect(x,y,2,2);
+    ctx.fillStyle = "rgba(255,255,255,0.35)";
+    ctx.beginPath();
+    ctx.arc(x, y, 1.3, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  /* Basket */
-
-  ctx.fillStyle = "#00d9ff";
+  // Player basket
+  ctx.save();
   ctx.shadowColor = "#00d9ff";
-  ctx.shadowBlur = 16;
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = "#00d9ff";
 
   ctx.beginPath();
   ctx.roundRect(
@@ -786,209 +665,343 @@ function drawGame() {
     basket.y,
     basket.w,
     basket.h,
-    8
+    9
   );
   ctx.fill();
 
-  ctx.shadowBlur = 0;
+  ctx.restore();
 
-  /* Falling stars */
-
-  ctx.font = "29px Arial";
+  // Objects
   ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = "29px Arial";
 
-  stars.forEach(star => {
-    ctx.fillText("⭐",star.x,star.y);
+  objects.forEach(object => {
+    let symbol = "⭐";
+
+    if (object.type === "coin") symbol = "🪙";
+    if (object.type === "gold") symbol = "🌟";
+    if (object.type === "bomb") symbol = "💣";
+
+    ctx.fillText(symbol, object.x, object.y);
   });
 
+  // Particle effects
+  particles.forEach(particle => {
+    ctx.globalAlpha = Math.max(0, particle.life / 25);
+    ctx.fillStyle = particle.color;
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
 }
 
-function finishGame() {
-  stopGame();
+/* PARTICLE EFFECT */
 
-  const oldBest = Number(
-    localStorage.getItem("gamestear_star_best") || 0
-  );
-
-  const best = Math.max(score,oldBest);
-
-  localStorage.setItem("gamestear_star_best",best);
-
-  showMessage(
-    "Game Over!",
-    "Your score: "+score+" | Best score: "+best,
-    "↻ Play Again"
-  );
+function createParticles(x, y, color) {
+  for (let i = 0; i < 9; i++) {
+    particles.push({
+      x: x,
+      y: y,
+      vx: (Math.random() - 0.5) * 6,
+      vy: (Math.random() - 0.5) * 6,
+      life: 25,
+      color: color
+    });
+  }
 }
 
-function loop(time) {
-  if(!running || paused) return;
+/* OBJECT SPAWNING */
 
-  const delta = Math.min((time-lastTime)/16.67,2);
+function spawnObject() {
+  const random = Math.random();
+
+  let type = "star";
+
+  if (random > 0.88) {
+    type = "bomb";
+  } else if (random > 0.72) {
+    type = "coin";
+  } else if (random > 0.58) {
+    type = "gold";
+  }
+
+  objects.push({
+    x: 25 + Math.random() * (width - 50),
+    y: -25,
+    speed: 2.5 + Math.random() * 1.5 + level * 0.35,
+    type: type
+  });
+}
+
+/* GAME LOOP */
+
+function gameLoop(time) {
+  if (!running || paused) return;
+
+  const delta = Math.min((time - lastTime) / 16.67, 2);
   lastTime = time;
 
-  /* Smooth player movement */
+  // Smooth movement
+  const center = basket.x + basket.w / 2;
 
-  const center = basket.x+basket.w/2;
-  basket.x += (targetX-center)*Math.min(0.25*delta,1);
+  basket.x += (targetX - center) * Math.min(0.25 * delta, 1);
 
   basket.x = Math.max(
     0,
-    Math.min(width-basket.w,basket.x)
+    Math.min(width - basket.w, basket.x)
   );
 
-  /* Create stars */
+  // Spawn objects
+  const spawnDelay = Math.max(300, 900 - level * 45);
 
-  const spawnDelay = Math.max(280,850-(level*55));
-
-  if(time-lastSpawn > spawnDelay) {
-    stars.push({
-      x:25+Math.random()*(width-50),
-      y:-20,
-      speed:2.5+Math.random()*1.5+level*0.35
-    });
-
+  if (time - lastSpawn > spawnDelay) {
+    spawnObject();
     lastSpawn = time;
   }
 
-  /* Move stars and check collisions */
+  // Move objects
+  objects.forEach(object => {
+    object.y += object.speed * delta;
 
-  stars.forEach(star => {
-    star.y += star.speed*delta;
+    const collision =
+      object.y > basket.y - 10 &&
+      object.y < basket.y + basket.h + 20 &&
+      object.x > basket.x - 15 &&
+      object.x < basket.x + basket.w + 15;
 
-    const caught =
-      star.y > basket.y-8 &&
-      star.y < basket.y+basket.h+20 &&
-      star.x > basket.x-12 &&
-      star.x < basket.x+basket.w+12;
+    if (collision) {
+      if (object.type === "bomb") {
+        lives--;
+        combo = 0;
+        createParticles(object.x, object.y, "#ff4d65");
+      } else if (object.type === "coin") {
+        coins++;
+        localStorage.setItem("gs_coins", coins);
+        combo++;
+        createParticles(object.x, object.y, "#ffd84d");
+      } else if (object.type === "gold") {
+        score += 5;
+        combo++;
+        createParticles(object.x, object.y, "#ffe66d");
+      } else {
+        score += 1 + Math.floor(combo / 5);
+        combo++;
+        createParticles(object.x, object.y, "#00d9ff");
+      }
 
-    if(caught && !star.done) {
-      star.done = true;
-      score++;
+      object.done = true;
     }
 
-    if(star.y > height+25 && !star.done) {
-      star.done = true;
-      lives--;
+    if (object.y > height + 30 && !object.done) {
+      if (object.type === "star" || object.type === "gold") {
+        lives--;
+        combo = 0;
+      }
+
+      object.done = true;
     }
   });
 
-  stars = stars.filter(star => !star.done);
+  objects = objects.filter(object => !object.done);
+
+  // Level progression
+  level = Math.floor(score / 15) + 1;
+
+  // Particle movement
+  particles.forEach(particle => {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.life--;
+  });
+
+  particles = particles.filter(particle => particle.life > 0);
 
   updateHUD();
   drawGame();
 
-  if(lives <= 0) {
+  if (lives <= 0) {
     finishGame();
     return;
   }
 
-  animationId = requestAnimationFrame(loop);
+  animationId = requestAnimationFrame(gameLoop);
 }
 
-/* -------------------------------
-   DIRECT TOUCH AND MOUSE CONTROL
--------------------------------- */
+/* GAME OVER AND PERSONAL BEST */
 
-function movePlayerFromPointer(event) {
-  if(!running || paused) return;
+function finishGame() {
+  stopGame();
 
-  const rect = canvas.getBoundingClientRect();
+  if (score > best) {
+    best = score;
+    localStorage.setItem("gs_best", best);
+  }
 
-  const positionX = event.clientX-rect.left;
-
-  targetX = Math.max(
-    basket.w/2,
-    Math.min(width-basket.w/2,positionX)
+  showMessage(
+    "🏆 Game Over!",
+    "Your score: " + score +
+    " | Best score: " + best +
+    " | Total coins: " + coins,
+    "↻ Play Again"
   );
 }
 
-canvas.addEventListener("pointerdown",event => {
+/* TOUCH AND MOUSE CONTROL */
+
+function moveBasket(event) {
+  if (!running || paused) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const pointerX = event.clientX - rect.left;
+
+  targetX = Math.max(
+    basket.w / 2,
+    Math.min(width - basket.w / 2, pointerX)
+  );
+}
+
+canvas.addEventListener("pointerdown", event => {
   event.preventDefault();
-  canvas.setPointerCapture(event.pointerId);
-  movePlayerFromPointer(event);
+
+  try {
+    canvas.setPointerCapture(event.pointerId);
+  } catch (error) {}
+
+  moveBasket(event);
 });
 
-canvas.addEventListener("pointermove",event => {
-  if(event.pointerType === "mouse" && event.buttons === 0) return;
-  movePlayerFromPointer(event);
+canvas.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse" && event.buttons === 0) return;
+
+  moveBasket(event);
 });
 
-canvas.addEventListener("pointerup",event => {
-  if(canvas.hasPointerCapture(event.pointerId)) {
-    canvas.releasePointerCapture(event.pointerId);
-  }
-});
+/* KEYBOARD CONTROLS */
 
-/* -------------------------------
-   DESKTOP KEYBOARD CONTROL
--------------------------------- */
+const pressedKeys = {};
 
-const keys = {};
+document.addEventListener("keydown", event => {
+  if (!player.classList.contains("open")) return;
 
-document.addEventListener("keydown",event => {
-  if(!player.classList.contains("open")) return;
+  const key = event.key.toLowerCase();
 
-  if(["ArrowLeft","ArrowRight","a","d","A","D"].includes(event.key)) {
+  if (
+    key === "arrowleft" ||
+    key === "arrowright" ||
+    key === "a" ||
+    key === "d"
+  ) {
     event.preventDefault();
   }
 
-  keys[event.key.toLowerCase()] = true;
+  pressedKeys[key] = true;
 });
 
-document.addEventListener("keyup",event => {
-  keys[event.key.toLowerCase()] = false;
+document.addEventListener("keyup", event => {
+  pressedKeys[event.key.toLowerCase()] = false;
 });
 
-function keyboardLoop() {
-  if(running && !paused) {
-    const center = basket.x+basket.w/2;
+function keyboardMovement() {
+  if (running && !paused) {
+    const center = basket.x + basket.w / 2;
 
-    if(keys["arrowleft"] || keys["a"]) {
-      targetX = center-65;
+    if (pressedKeys["arrowleft"] || pressedKeys["a"]) {
+      targetX = center - 65;
     }
 
-    if(keys["arrowright"] || keys["d"]) {
-      targetX = center+65;
+    if (pressedKeys["arrowright"] || pressedKeys["d"]) {
+      targetX = center + 65;
     }
   }
 
-  requestAnimationFrame(keyboardLoop);
+  requestAnimationFrame(keyboardMovement);
 }
 
-keyboardLoop();
+keyboardMovement();
 
-/* -------------------------------
-   PAUSE AND RESUME
--------------------------------- */
+/* PAUSE AND RESUME */
 
-document.getElementById("pauseButton")
-.addEventListener("click",() => {
-  if(!running && !paused) return;
+pauseButton.addEventListener("click", () => {
+  if (!running && !paused) return;
 
-  if(paused) {
-    paused = false;
-    lastTime = performance.now();
-    document.getElementById("pauseButton").textContent = "Ⅱ Pause";
-    animationId = requestAnimationFrame(loop);
-  } else {
+  if (!paused) {
     paused = true;
-    if(animationId) cancelAnimationFrame(animationId);
-    document.getElementById("pauseButton").textContent = "▶ Resume";
+
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+    }
+
+    pauseButton.textContent = "▶ Resume";
 
     showMessage(
-      "Game Paused",
-      "Take a break. Your current score is "+score+".",
+      "⏸ Game Paused",
+      "Your current score is " + score + ". Ready to continue?",
+      "▶ Resume"
+    );
+
+  } else {
+    paused = false;
+    running = true;
+
+    gameMessage.style.display = "none";
+    pauseButton.textContent = "Ⅱ Pause";
+
+    lastTime = performance.now();
+    animationId = requestAnimationFrame(gameLoop);
+  }
+});
+
+/* START BUTTON — RELIABLE CLICK HANDLER */
+
+startButton.onclick = function(event) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  if (paused) {
+    paused = false;
+    running = true;
+
+    gameMessage.style.display = "none";
+    pauseButton.textContent = "Ⅱ Pause";
+
+    lastTime = performance.now();
+    animationId = requestAnimationFrame(gameLoop);
+
+  } else {
+    startGame();
+  }
+};
+
+/* AUTO PAUSE WHEN PLAYER LEAVES PAGE */
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && running && !paused) {
+    paused = true;
+
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+    }
+
+    pauseButton.textContent = "▶ Resume";
+
+    showMessage(
+      "⏸ Game Paused",
+      "The game paused while you were away.",
       "▶ Resume"
     );
   }
 });
-drawGame();
-</script>
 
+/* INITIAL GAME DISPLAY */
+
+updateHUD();
+resizeGame();
+
+</script>
 </body>
 </html>
-  
-  
-startButton.addEv
