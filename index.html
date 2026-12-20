@@ -4,160 +4,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GameStear | One World. Endless Games.</title>
+<meta name="theme-color" content="#071426">
+<title>GameStear — One World. Endless Games.</title>
 
 <style>
+:root {
+  --bg:#071426;
+  --panel:#10243b;
+  --cyan:#00d9ff;
+  --purple:#853cff;
+  --white:#f4f8ff;
+  --muted:#9db1ca;
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 body {
-  background: #071426;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 6%;
-  border-bottom: 1px solid #19334e;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#071426ed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #203c59;
+  padding:15px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  background: linear-gradient(90deg,#fff,#00d9ff,#9345ff);
-  -webkit-background-clip: text;
-  color: transparent;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:1px;
+  white-space:nowrap;
+}
+
+.brand span:last-child {
+  background:linear-gradient(90deg,#fff,#00d9ff,#9846ff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.symbol {
+  width:36px;
+  height:36px;
+  border:2px solid var(--cyan);
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:24px;
+  font-weight:900;
+  box-shadow:0 0 15px #00d9ff55;
+}
+
+nav {
+  display:flex;
+  gap:22px;
 }
 
 nav a {
-  color: #dce8f5;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
+  text-decoration:none;
+  color:#d5e3f3;
+  font-size:14px;
+}
+
+nav a:hover {
+  color:var(--cyan);
 }
 
 .hero {
-  text-align: center;
-  padding: 85px 20px 65px;
-  background: radial-gradient(ellipse at top,#123b69,#071426 70%);
+  text-align:center;
+  padding:95px 20px 85px;
+  background:
+  radial-gradient(ellipse at 50% 0%,#174b78 0%,transparent 65%),
+  linear-gradient(180deg,#0a1c33,#071426);
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid #17648a;
+  border-radius:30px;
+  padding:9px 17px;
+  color:var(--cyan);
+  font-size:12px;
+  margin-bottom:25px;
+  letter-spacing:1px;
 }
 
 .hero h1 {
-  font-size: clamp(35px,7vw,65px);
-  margin-bottom: 18px;
+  font-size:clamp(38px,7vw,72px);
+  line-height:1.12;
+  margin-bottom:20px;
 }
 
 .hero h1 span {
-  color: #00d9ff;
+  background:linear-gradient(90deg,#00d9ff,#8b48ff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
 .hero p {
-  color: #b9c9dc;
-  font-size: 17px;
-  margin-bottom: 28px;
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:32px;
+}
+
+.search-wrap {
+  max-width:550px;
+  margin:auto;
 }
 
 .search {
-  max-width: 500px;
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: 1px solid #245276;
-  background: #10243a;
-  color: white;
-  font-size: 15px;
+  width:100%;
+  padding:18px 20px;
+  background:#10243b;
+  border:1px solid #285474;
+  border-radius:14px;
+  outline:none;
+  color:white;
+  font-size:15px;
+}
+
+.search:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 18px #00d9ff30;
 }
 
 section {
-  padding: 35px 6%;
+  padding:38px 5%;
 }
 
-.section-title {
-  font-size: 25px;
-  margin-bottom: 22px;
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:23px;
+}
+
+.section-head h2 {
+  font-size:24px;
+}
+
+.section-head span {
+  color:var(--cyan);
+  font-size:13px;
 }
 
 .categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
 }
 
 .category {
-  padding: 13px 19px;
-  border: 1px solid #245276;
-  background: #10243a;
-  border-radius: 10px;
-  color: white;
+  background:var(--panel);
+  border:1px solid #284965;
+  color:white;
+  padding:13px 20px;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.category.active,
+.category:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:#12334d;
 }
 
 .games {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
-  gap: 18px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:18px;
 }
 
 .game {
-  background: #10243a;
-  border: 1px solid #1c4263;
-  border-radius: 14px;
-  overflow: hidden;
-  transition: .2s;
+  background:var(--panel);
+  border:1px solid #203f5d;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.2s;
 }
 
 .game:hover {
-  transform: translateY(-5px);
-  border-color: #00d9ff;
+  transform:translateY(-5px);
+  border-color:var(--cyan);
 }
 
-.game-art {
-  height: 115px;
-  display: grid;
-  place-items: center;
-  font-size: 43px;
-  background: linear-gradient(135deg,#124c75,#442477);
+.art {
+  height:135px;
+  display:grid;
+  place-items:center;
+  font-size:55px;
+  background:linear-gradient(140deg,#12517a,#402475);
 }
 
-.game h3 {
-  padding: 13px;
-  font-size: 16px;
+.game-info {
+  padding:15px;
 }
 
-.game p {
-  padding: 0 13px 15px;
-  color: #aabbd0;
-  font-size: 12px;
+.game-info h3 {
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.game-info p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.empty {
+  color:var(--muted);
+  padding:25px 0;
+  display:none;
 }
 
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 35px;
-  border-top: 1px solid #19334e;
-  color: #91a5bd;
-  font-size: 13px;
+  text-align:center;
+  padding:35px 15px;
+  margin-top:40px;
+  border-top:1px solid #203c59;
+  color:var(--muted);
+  line-height:2;
 }
 
 @media(max-width:600px) {
   header {
-    flex-direction: column;
-    gap: 16px;
+    flex-direction:column;
   }
 
-  nav a {
-    margin: 0 7px;
-    font-size: 12px;
+  nav {
+    width:100%;
+    justify-content:center;
+    gap:20px;
   }
 
   .hero {
-    padding: 65px 15px;
+    padding:70px 17px;
+  }
+
+  section {
+    padding:30px 20px;
+  }
+
+  .games {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .art {
+    height:110px;
   }
 }
 </style>
@@ -166,68 +278,176 @@ footer {
 <body>
 
 <header>
-  <div class="logo">GAMESTEAR</div>
+  <div class="brand">
+    <div class="symbol">S</div>
+    <span>GAMESTEAR</span>
+  </div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#categories">Categories</a>
-    <a href="#games">Games</a>
+    <a href="#featured">Games</a>
+    <a href="#trending">Trending</a>
   </nav>
 </header>
 
 <main>
-<section class="hero" id="home">
-  <h1>Welcome to <span>GameStear</span></h1>
+
+<div class="hero" id="home">
+  <div class="tag">WELCOME TO THE GAMING UNIVERSE</div>
+
+  <h1>Play Beyond<br><span>Limits.</span></h1>
+
   <p>One World. Endless Games.</p>
-  <input class="search" type="search"
-  placeholder="Search your favourite games...">
-</section>
+
+  <div class="search-wrap">
+    <input
+      class="search"
+      id="gameSearch"
+      type="search"
+      placeholder="Search your favourite games..."
+    >
+  </div>
+</div>
 
 <section id="categories">
-  <h2 class="section-title">Explore Categories</h2>
+  <div class="section-head">
+    <h2>Explore Categories</h2>
+    <span>Discover more →</span>
+  </div>
+
   <div class="categories">
-    <div class="category">⚔️ Action</div>
-    <div class="category">🏎️ Racing</div>
-    <div class="category">⚽ Sports</div>
-    <div class="category">🧩 Puzzle</div>
-    <div class="category">🗺️ Adventure</div>
-    <div class="category">🎯 Arcade</div>
+    <button class="category active" data-category="All">🌍 All Games</button>
+    <button class="category" data-category="Action">⚔️ Action</button>
+    <button class="category" data-category="Racing">🏎️ Racing</button>
+    <button class="category" data-category="Sports">⚽ Sports</button>
+    <button class="category" data-category="Puzzle">🧩 Puzzle</button>
+    <button class="category" data-category="Adventure">🗺️ Adventure</button>
+    <button class="category" data-category="Arcade">🎯 Arcade</button>
   </div>
 </section>
 
-<section id="games">
-  <h2 class="section-title">Featured Games</h2>
+<section id="featured">
+  <div class="section-head">
+    <h2>Featured Games</h2>
+    <span>Editor's picks</span>
+  </div>
+
   <div class="games">
-    <article class="game">
-      <div class="game-art">🏎️</div>
-      <h3>Speed Racing</h3>
-      <p>Racing • Demo card</p>
+
+    <article class="game" data-name="Speed Racing" data-category="Racing">
+      <div class="art">🏎️</div>
+      <div class="game-info">
+        <h3>Speed Racing</h3>
+        <p>Racing • Coming Soon</p>
+      </div>
     </article>
 
-    <article class="game">
-      <div class="game-art">⚔️</div>
-      <h3>Battle Arena</h3>
-      <p>Action • Demo card</p>
+    <article class="game" data-name="Battle Arena" data-category="Action">
+      <div class="art">⚔️</div>
+      <div class="game-info">
+        <h3>Battle Arena</h3>
+        <p>Action • Coming Soon</p>
+      </div>
     </article>
 
-    <article class="game">
-      <div class="game-art">🧩</div>
-      <h3>Brain Quest</h3>
-      <p>Puzzle • Demo card</p>
+    <article class="game" data-name="Brain Quest" data-category="Puzzle">
+      <div class="art">🧩</div>
+      <div class="game-info">
+        <h3>Brain Quest</h3>
+        <p>Puzzle • Coming Soon</p>
+      </div>
     </article>
 
-    <article class="game">
-      <div class="game-art">⚽</div>
-      <h3>Football Stars</h3>
-      <p>Sports • Demo card</p>
+    <article class="game" data-name="Football Stars" data-category="Sports">
+      <div class="art">⚽</div>
+      <div class="game-info">
+        <h3>Football Stars</h3>
+        <p>Sports • Coming Soon</p>
+      </div>
     </article>
+
+    <article class="game" data-name="Mystery World" data-category="Adventure">
+      <div class="art">🌌</div>
+      <div class="game-info">
+        <h3>Mystery World</h3>
+        <p>Adventure • Coming Soon</p>
+      </div>
+    </article>
+
+    <article class="game" data-name="Space Jump" data-category="Arcade">
+      <div class="art">🚀</div>
+      <div class="game-info">
+        <h3>Space Jump</h3>
+        <p>Arcade • Coming Soon</p>
+      </div>
+    </article>
+
   </div>
+
+  <p class="empty" id="emptyMessage">No games found. Try another search.</p>
 </section>
+
+<section id="trending">
+  <div class="section-head">
+    <h2>Trending Now</h2>
+    <span>Explore games →</span>
+  </div>
+  <p style="color:#9db1ca">
+    Discover exciting games from across the GameStear universe.
+    More games coming soon!
+  </p>
+</section>
+
 </main>
 
 <footer>
-  <p>© 2026 GameStear. All rights reserved.</p>
+  <strong>GAMESTEAR</strong>
   <p>One World. Endless Games.</p>
+  <p>© 2026 GameStear. All rights reserved.</p>
 </footer>
+
+<script>
+const search = document.getElementById("gameSearch");
+const cards = [...document.querySelectorAll(".game")];
+const buttons = [...document.querySelectorAll(".category")];
+const empty = document.getElementById("emptyMessage");
+
+let selectedCategory = "All";
+
+function filterGames() {
+  const term = search.value.toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const category = card.dataset.category;
+
+    const matchesSearch = name.includes(term);
+    const matchesCategory =
+      selectedCategory === "All" ||
+      category === selectedCategory;
+
+    const show = matchesSearch && matchesCategory;
+
+    card.style.display = show ? "" : "none";
+    if(show) visible++;
+  });
+
+  empty.style.display = visible ? "none" : "block";
+}
+
+search.addEventListener("input",filterGames);
+
+buttons.forEach(button => {
+  button.addEventListener("click",() => {
+    buttons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    filterGames();
+  });
+});
+</script>
 
 </body>
 </html>
