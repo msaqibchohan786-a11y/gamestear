@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d25">
+<title>NEON RIFT — GameStear</title>
+<style>
+:root{--cyan:#36eaff;--violet:#9b65ff;--gold:#ffd34f;--bg:#070b20}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;touch-action:none}
+#game{position:relative;width:100%;height:100%;min-height:100svh;background:radial-gradient(ellipse at 50% 20%,#1a2e68 0,#0a1230 48%,#050817 100%);overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.hud{position:absolute;z-index:2;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.brand{font-weight:950;letter-spacing:1.4px;font-size:clamp(15px,3.2vw,25px);text-shadow:0 0 14px #26dfff}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#a9caff}
+.stats{display:flex;gap:7px}.pill{background:#07152bdc;border:1px solid #42dfff88;border-radius:12px;padding:7px 10px;min-width:68px;text-align:center;box-shadow:0 0 15px #1abaff30;font-weight:800}.pill span{display:block;color:#a9caff;font-size:9px;letter-spacing:1px}.pill b{font-size:17px}
+#pause{pointer-events:auto;border:1px solid #47eaff;background:#10264b;color:white;border-radius:12px;font-size:19px;width:42px;height:42px}
+.overlay{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:20px;background:#030817a8;backdrop-filter:blur(5px)}
+.panel{width:min(440px,94vw);text-align:center;border:1px solid #4ceaff88;border-radius:24px;padding:25px 20px;background:linear-gradient(145deg,#14295bea,#0a1029f2);box-shadow:0 0 40px #1b9dff30}
+.kicker{color:#6ceeff;font-size:11px;font-weight:800;letter-spacing:3px}.panel h1{font-size:clamp(31px,8vw,52px);line-height:1;margin:10px 0;background:linear-gradient(90deg,#fff,#57eaff,#b48aff);background-clip:text;color:transparent}.panel p{color:#c2d5ff;line-height:1.5;font-size:14px}
+button.primary{border:0;border-radius:14px;padding:13px 26px;font-weight:900;font-size:16px;color:#061026;background:linear-gradient(90deg,#43efff,#9e83ff);box-shadow:0 5px 20px #42dcff55}
+.help{font-size:11px!important;color:#9db6e7!important;margin-top:16px}
+#touch{position:absolute;z-index:3;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:space-between;align-items:end;padding:0 16px;pointer-events:none}
+.group{display:flex;gap:10px;pointer-events:auto}.control{width:58px;height:58px;border-radius:50%;border:1px solid #69eaffaa;background:#09234ab8;color:white;font-size:22px;font-weight:900;box-shadow:0 0 18px #21caff33;touch-action:none}.control.action{width:68px;height:68px;font-size:12px;letter-spacing:.5px}.control:active{background:#245b8b}
+#toast{position:absolute;z-index:3;top:22%;left:50%;transform:translateX(-50%);color:#fff;font-weight:900;text-shadow:0 0 12px #00dfff;opacity:0;transition:opacity .2s;pointer-events:none}
+.hidden{display:none!important}
+@media(min-width:760px){.control{width:64px;height:64px}.control.action{width:78px;height:78px}#touch{padding:0 35px 20px}}
+</style>
+</head>
+<body>
+<div id="game">
+<canvas id="scene"></canvas>
+<div class="hud">
+  <div class="brand">GAMESTEAR <small>NEON RIFT · DIMENSION RUNNER</small></div>
+  <div class="stats">
+    <div class="pill"><span>STARS</span><b id="stars">0</b></div>
+    <div class="pill"><span>SCORE</span><b id="score">0</b></div>
+    <button id="pause" aria-label="Pause">Ⅱ</button>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="touch">
+  <div class="group">
+    <button class="control" id="left" aria-label="Move left">◀</button>
+    <button class="control" id="right" aria-label="Move right">▶</button>
+  </div>
+  <div class="group">
+    <button class="control action" id="jump">JUMP</button>
+    <button class="control action" id="slide">SLIDE</button>
+  </div>
+</div>
+<div class="overlay" id="menu">
+ <div class="panel">
+  <div class="kicker">A GAMESTEAR ORIGINAL</div>
+  <h1>NEON RIFT</h1>
+  <p>Race across floating dimensions, collect energy stars and coins, and dodge the rift guardians.</p>
+  <button class="primary" id="start">START RUN</button>
+  <p class="help">Swipe ◀ ▶ to change lanes · Swipe up to jump · Swipe down to slide<br>Keyboard: ← → ↑ ↓ or A D W S</p>
+ </div>
+</div>
+<div class="overlay hidden" id="end">
+ <div class="panel">
+  <div class="kicker">RUN COMPLETE</div><h1>RIFT CLOSED</h1>
+  <p id="result">Score: 0</p>
+  <button class="primary" id="again">RUN AGAIN</button>
+  <p class="help" id="bestline"></p>
+ </div>
+</div>
+</div>
+<script>
+(()=> {
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let W=0,H=0,dpr=1,raf=0,last=0,playing=false,paused=false,score=0,stars=0,best=+(localStorage.getItem('neonRiftBest')||0);
+let lane=0, jump=0, slide=0, speed=0.34, spawn=0, objects=[], distance=0, flash=0;
+const lanes=[-.56,0,.56];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',resize);resize();
+function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+function project(x,z){let horizon=H*.24, depth=1-z;let y=horizon+depth*depth*(H*.78);let half=(W*.43)*(0.18+depth*.82);return [W/2+x*half,y,half]}
+function drawWorld(dt){
+ ctx.clearRect(0,0,W,H);
+ let sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#172e69');sky.addColorStop(.55,'#111b45');sky.addColorStop(1,'#080d22');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // stars in sky
+ for(let i=0;i<55;i++){let x=(i*137.5)%W,y=(i*71.3)%(H*.42);ctx.fillStyle=`rgba(155,220,255,${.25+(i%4)*.12})`;ctx.fillRect(x,y,2,2)}
+ // distant rift portal
+ let px=W/2,py=H*.24,pr=Math.min(W,H)*.075;
+ ctx.save();ctx.shadowBlur=28;ctx.shadowColor='#28dfff';ctx.strokeStyle='#43eaff';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(px,py,pr*.7,pr,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#a16bff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(px,py,pr*.45,pr*.72,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+ // floating islands silhouettes
+ for(let i=0;i<5;i++){let x=(i*W*.27+W*.04)%W,y=H*.29+(i%2)*H*.05;ctx.fillStyle='#1c3971';ctx.beginPath();ctx.moveTo(x-55,y);ctx.lineTo(x+55,y);ctx.lineTo(x+30,y+18);ctx.lineTo(x-25,y+27);ctx.closePath();ctx.fill();ctx.fillStyle='#28618a';ctx.fillRect(x-35,y-12,70,12)}
+ // road perspective
+ const top=H*.24,bottom=H*1.02;ctx.beginPath();ctx.moveTo(W*.47,top);ctx.lineTo(W*.53,top);ctx.lineTo(W*.96,bottom);ctx.lineTo(W*.04,bottom);ctx.closePath();let road=ctx.createLinearGradient(0,top,0,bottom);road.addColorStop(0,'#334a79');road.addColorStop(1,'#26324f');ctx.fillStyle=road;ctx.fill();
+ // edges and lane lines
+ for(let k=-1;k<=1;k++){let x1=W/2+k*W*.025,x2=W/2+k*W*.29;ctx.strokeStyle=k===0?'#46dfff':'#3a8cff';ctx.lineWidth=k===0?2:3;ctx.globalAlpha=.75;ctx.beginPath();ctx.moveTo(x1,top);ctx.lineTo(x2,bottom);ctx.stroke()}ctx.globalAlpha=1;
+ // road tile lines
+ for(let i=0;i<12;i++){let z=((i/12+distance*.001)%1);let y=top+z*z*(H*.78);let half=W*(.025+z*.405);ctx.strokeStyle='#91b7e8';ctx.globalAlpha=.08+z*.18;ctx.lineWidth=1+z*2;ctx.beginPath();ctx.moveTo(W/2-half,y);ctx.lineTo(W/2+half,y);ctx.stroke()}ctx.globalAlpha=1;
+ // side neon rails
+ ctx.strokeStyle='#25dfff';ctx.lineWidth=4;ctx.shadowBlur=14;ctx.shadowColor='#27dfff';ctx.beginPath();ctx.moveTo(W*.47,top);ctx.lineTo(W*.04,bottom);ctx.moveTo(W*.53,top);ctx.lineTo(W*.96,bottom);ctx.stroke();ctx.shadowBlur=0;
+}
+function drawObject(o){
+ let [x,y,half]=project(lanes[o.lane],o.z);if(o.z<0||o.z>1.08)return;
+ let s=.18+o.z*.95, w=24*s,h=28*s;
+ if(o.type==='star'||o.type==='coin'){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.shadowBlur=18;ctx.shadowColor=o.type==='star'?'#ffe34f':'#ffad32';ctx.fillStyle=o.type==='star'?'#ffe85c':'#ffb52e';ctx.strokeStyle='#fff4ad';ctx.lineWidth=2;ctx.beginPath();
+  if(o.type==='star'){for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?11:23;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath()}else ctx.arc(0,0,17,0,Math.PI*2);
+  ctx.fill();ctx.stroke();ctx.restore();return;
+ }
+ ctx.save();ctx.translate(x,y);
+ if(o.type==='block'){rounded(-w,-h,w*2,h,'5px','#e65a45','#ffc27b');ctx.fillStyle='#252d4b';ctx.fillRect(-w*.75,-h*.65,w*1.5,h*.22)}
+ if(o.type==='orb'){ctx.shadowBlur=15;ctx.shadowColor='#b16aff';ctx.fillStyle='#6d4cc9';ctx.beginPath();ctx.arc(0,-h*.45,w*.9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#e0c6ff';ctx.stroke();for(let i=0;i<5;i++){let a=i*1.25;ctx.fillStyle='#d8caff';ctx.beginPath();ctx.arc(Math.cos(a)*w*.85,-h*.45+Math.sin(a)*w*.85,3*s,0,Math.PI*2);ctx.fill()}}
+ if(o.type==='gate'){rounded(-w*1.3,-h*1.6,w*2.6,h*.42,'4px','#f3b54a','#fff0a8')}
+ ctx.restore();
+}
+function player(){
+ let [x,y]=project(lanes[lane],1);let scale=Math.min(W/390,1.35);let lift=jump>0?Math.sin((1-jump)*Math.PI)*H*.15:0;y-=lift;
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+ // shadow
+ ctx.fillStyle='#03081788';ctx.beginPath();ctx.ellipse(0,5+lift*.15,24,8,0,0,Math.PI*2);ctx.fill();
+ let sl=slide>0;
+ if(sl){ctx.rotate(-.2);rounded(-25,-25,50,24,10,'#162d58','#43eaff');ctx.fillStyle='#ffd3ad';ctx.beginPath();ctx.arc(25,-22,10,0,Math.PI*2);ctx.fill()}
+ else{
+  let bob=playing?Math.sin(distance*.12)*3:0;
+  // legs
+  ctx.strokeStyle='#17223e';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8, -22+bob);ctx.lineTo(-13,2);ctx.moveTo(8,-22-bob);ctx.lineTo(15,1);ctx.stroke();
+  ctx.strokeStyle='#48dfff';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-13,2);ctx.lineTo(-18,5);ctx.moveTo(15,1);ctx.lineTo(20,4);ctx.stroke();
+  rounded(-18,-55,36,39,9,'#102e5c','#4ceaff');ctx.fillStyle='#e8a879';ctx.beginPath();ctx.arc(0,-67,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3b211b';ctx.beginPath();ctx.arc(0,-72,13,Math.PI,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('S',0,-31);
+ }
+ ctx.restore();
+}
+function spawnObj(){let l=Math.floor(Math.random()*3),r=Math.random();let type=r<.48?'star':r<.62?'coin':r<.83?'block':r<.94?'orb':'gate';objects.push({lane:l,z:0,type})}
+function update(dt){
+ if(!playing||paused)return;
+ let step=dt/16.67;distance+=step;speed=Math.min(.82,speed+.000035*step);score+=Math.floor(step*speed*4);$('score').textContent=score;
+ spawn-=step*speed;if(spawn<=0){spawn=48+Math.random()*35;spawnObj();if(Math.random()<.35){let l=Math.floor(Math.random()*3);objects.push({lane:l,z:0,type:Math.random()<.7?'star':'coin'})}}
+ jump=Math.max(0,jump-step*.035);slide=Math.max(0,slide-step*.045);
+ for(let i=objects.length-1;i>=0;i--){let o=objects[i];o.z+=step*speed*.0065;
+  if(o.z>.88&&o.z<1.03&&o.lane===lane){
+   if(o.type==='star'||o.type==='coin'){stars+=o.type==='star'?1:3;$('stars').textContent=stars;objects.splice(i,1);continue}
+   if(o.type==='block'&&jump>0.22){objects.splice(i,1);continue}
+   if(o.type==='gate'&&slide>0.22){objects.splice(i,1);continue}
+   if(o.type==='orb'&&jump>0.22){objects.splice(i,1);continue}
+   finish();return;
+  }
+  if(o.z>1.12)objects.splice(i,1);
+ }
+}
+function render(t){let dt=Math.min(40,t-last||16);last=t;drawWorld(dt);objects.slice().sort((a,b)=>a.z-b.z).forEach(drawObject);player();if(flash>0)flash-=dt/1000;raf=requestAnimationFrame(render)}
+function start(){score=0;stars=0;lane=1;jump=slide=0;speed=.34;spawn=0;distance=0;objects=[];playing=true;paused=false;$('score').textContent='0';$('stars').textContent='0';$('menu').classList.add('hidden');$('end').classList.add('hidden');$('pause').textContent='Ⅱ'}
+function finish(){playing=false;best=Math.max(best,score);localStorage.setItem('neonRiftBest',best);$('result').textContent=`Score: ${score} · Stars: ${stars}`;$('bestline').textContent=`Personal best: ${best}`;$('end').classList.remove('hidden')}
+function move(d){if(playing&&!paused)lane=Math.max(0,Math.min(2,lane+d))}
+function doJump(){if(playing&&!paused&&jump<=0.02&&slide<=0)jump=1}
+function doSlide(){if(playing&&!paused&&slide<=0.02&&jump<=0)slide=1}
+$('start').onclick=start;$('again').onclick=start;
+$('pause').onclick=()=>{if(!playing)return;paused=!paused;$('pause').textContent=paused?'▶':'Ⅱ';if(paused){$('toast').textContent='PAUSED';$('toast').style.opacity=1}else $('toast').style.opacity=0};
+$('left').onpointerdown=e=>{e.preventDefault();move(-1)};$('right').onpointerdown=e=>{e.preventDefault();move(1)};$('jump').onpointerdown=e=>{e.preventDefault();doJump()};$('slide').onpointerdown=e=>{e.preventDefault();doSlide()};
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','a','d','w','s'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a')move(-1);if(e.key==='ArrowRight'||e.key==='d')move(1);if(e.key==='ArrowUp'||e.key==='w'||e.key===' ')doJump();if(e.key==='ArrowDown'||e.key==='s')doSlide();if(e.key==='Escape'&&playing)$('pause').click()});
+let sx=0,sy=0;canvas.addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});canvas.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;if(Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy<0)doJump();else doSlide()},{passive:true});
+render(0);
+})();
+</script>
+</body>
+</html>
