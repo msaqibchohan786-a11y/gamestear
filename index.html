@@ -1,766 +1,105 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="GameStear - One World. Endless Games. Discover and explore your next favorite game.">
-<title>GameStear — One World. Endless Games.</title>
-
-<style>
-:root{
-  --bg:#080d18;
-  --panel:#101a2b;
-  --panel2:#152238;
-  --blue:#16a8ff;
-  --cyan:#25d9ed;
-  --purple:#7657ff;
-  --text:#f2f6ff;
-  --muted:#91a2ba;
-  --border:rgba(255,255,255,.09);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.topbar{
-  height:34px;background:#060a12;
-  display:flex;align-items:center;
-  justify-content:space-between;
-  padding:0 5%;font-size:12px;color:var(--muted)
-}
-.topbar a:hover{color:white}
-header{
-  position:sticky;top:0;z-index:100;
-  background:rgba(10,17,30,.96);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-}
-.nav{
-  max-width:1450px;margin:auto;
-  min-height:76px;padding:12px 4%;
-  display:flex;align-items:center;
-  gap:30px;
-}
-.logo{
-  font-size:25px;font-weight:900;
-  letter-spacing:1px;white-space:nowrap;
-}
-.logo span{color:var(--cyan)}
-.logo small{
-  display:block;font-size:9px;
-  color:var(--muted);letter-spacing:2px;
-  font-weight:500;margin-top:3px
-}
-.navlinks{display:flex;gap:23px;align-items:center}
-.navlinks a{
-  color:#c4d0e1;font-size:14px;font-weight:bold;
-}
-.navlinks a:hover,.navlinks a.active{color:var(--cyan)}
-.search{
-  flex:1;max-width:370px;margin-left:auto;
-  position:relative;
-}
-.search input{
-  width:100%;background:#17243a;
-  border:1px solid var(--border);
-  border-radius:7px;padding:12px 42px 12px 15px;
-  color:white;outline:none;
-}
-.search input:focus{border-color:var(--blue)}
-.search span{
-  position:absolute;right:14px;top:10px;
-  font-size:19px;color:var(--muted)
-}
-.navbtn{
-  padding:11px 16px;border:0;border-radius:6px;
-  background:linear-gradient(110deg,var(--blue),var(--purple));
-  color:white;font-weight:bold;white-space:nowrap
-}
-.menu-btn{
-  display:none;background:none;color:white;
-  border:0;font-size:25px
-}
-main{max-width:1450px;margin:auto;padding:28px 4% 70px}
-.hero{
-  min-height:350px;border:1px solid var(--border);
-  border-radius:13px;overflow:hidden;
-  background:
-  radial-gradient(circle at 75% 25%,#3756a7 0,transparent 34%),
-  linear-gradient(110deg,#14294b,#10162b 60%,#241c49);
-  display:flex;align-items:center;
-  padding:45px 6%;position:relative;
-}
-.hero:after{
-  content:"GS";position:absolute;right:7%;top:5%;
-  font-size:220px;font-weight:900;
-  color:rgba(255,255,255,.045);
-  pointer-events:none
-}
-.hero-content{max-width:570px;position:relative;z-index:2}
-.eyebrow{
-  color:var(--cyan);font-size:12px;
-  font-weight:bold;letter-spacing:3px;
-  margin-bottom:16px
-}
-.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08}
-.hero h1 span{
-  background:linear-gradient(90deg,#38dafa,#a18aff);
-  -webkit-background-clip:text;color:transparent
-}
-.hero p{
-  color:#bdcbe0;line-height:1.7;
-  margin:17px 0 24px;max-width:480px
-}
-.primary-btn,.secondary-btn{
-  display:inline-block;padding:13px 21px;
-  border-radius:6px;font-weight:bold;border:0
-}
-.primary-btn{
-  background:linear-gradient(100deg,#0da9ef,#6659ff);
-  color:white
-}
-.secondary-btn{
-  background:#263750;color:white;
-  border:1px solid var(--border);margin-left:8px
-}
-.section{margin-top:43px}
-.section-head{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:12px;margin-bottom:19px
-}
-.section-head h2{font-size:23px}
-.section-head a{font-size:13px;color:var(--cyan)}
-.featured-grid{
-  display:grid;grid-template-columns:2fr 1fr;
-  gap:16px
-}
-.featured-main{
-  min-height:250px;border-radius:10px;
-  padding:27px;display:flex;align-items:end;
-  background:
-  linear-gradient(0deg,rgba(4,8,18,.95),transparent 85%),
-  linear-gradient(125deg,#126078,#253f83,#402d70);
-  position:relative;overflow:hidden
-}
-.featured-main:before{
-  content:"✦";position:absolute;right:13%;
-  top:10%;font-size:130px;color:#ffffff28
-}
-.featured-side{
-  display:grid;grid-template-rows:1fr 1fr;gap:16px
-}
-.featured-small{
-  border-radius:10px;padding:20px;
-  display:flex;align-items:end;min-height:115px;
-  background:linear-gradient(125deg,#523a87,#172b4a)
-}
-.featured-small:last-child{
-  background:linear-gradient(125deg,#126b75,#182b47)
-}
-.featured-main h3,.featured-small h3{font-size:21px}
-.featured-main p,.featured-small p{
-  color:#d1dbea;font-size:13px;margin-top:7px
-}
-.filterbar{
-  display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 20px
-}
-.filter{
-  background:#142138;border:1px solid var(--border);
-  color:#b9c8dc;border-radius:30px;
-  padding:9px 16px;font-size:13px
-}
-.filter.active,.filter:hover{
-  color:white;background:#1264a0;border-color:#1aabed
-}
-.game-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:18px
-}
-.game-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:9px;overflow:hidden;
-  transition:.2s;min-width:0
-}
-.game-card:hover{
-  transform:translateY(-4px);
-  border-color:#238bcb;
-  box-shadow:0 12px 28px #0006
-}
-.cover{
-  height:155px;display:flex;
-  justify-content:center;align-items:center;
-  position:relative;overflow:hidden;
-  font-size:65px;
-}
-.cover:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,#0005,transparent)
-}
-.cover-icon{position:relative;z-index:1}
-.cover-tag{
-  position:absolute;z-index:2;top:10px;left:10px;
-  background:#0b1425d9;padding:5px 8px;
-  border-radius:4px;font-size:10px
-}
-.card-info{padding:13px}
-.card-info h3{font-size:15px;margin-bottom:7px}
-.card-info p{font-size:12px;color:var(--muted)}
-.card-bottom{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-top:13px;gap:8px
-}
-.price{font-weight:bold;font-size:13px}
-.card-actions{display:flex;gap:7px}
-.small-action{
-  background:#1d304b;color:white;border:0;
-  border-radius:5px;padding:7px 9px
-}
-.small-action:hover{background:#176eaa}
-.wishlist-btn.saved{color:#ff668b}
-.empty{
-  grid-column:1/-1;text-align:center;
-  color:var(--muted);padding:45px
-}
-.promo{
-  margin-top:45px;padding:30px;
-  border-radius:10px;
-  background:linear-gradient(110deg,#132e4a,#29214c);
-  border:1px solid var(--border);
-  display:flex;align-items:center;
-  justify-content:space-between;gap:20px
-}
-.promo h2{font-size:23px;margin-bottom:8px}
-.promo p{color:#b6c6db;font-size:14px;line-height:1.6}
-.promo button{flex-shrink:0}
-.modal{
-  display:none;position:fixed;inset:0;z-index:300;
-  background:#000c;align-items:center;justify-content:center;
-  padding:18px
-}
-.modal.show{display:flex}
-.modal-box{
-  background:#101c30;border:1px solid #ffffff20;
-  border-radius:12px;width:100%;max-width:560px;
-  padding:25px;position:relative
-}
-.modal-close{
-  position:absolute;right:17px;top:12px;
-  background:none;border:0;color:white;font-size:25px
-}
-.modal-art{
-  height:170px;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:75px;margin-bottom:18px
-}
-.modal-box h2{margin-bottom:10px}
-.modal-box p{color:#b4c2d6;line-height:1.7;font-size:14px}
-.modal-buttons{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-footer{
-  background:#060a12;border-top:1px solid var(--border);
-  padding:38px 5% 22px
-}
-.footer-inner{
-  max-width:1350px;margin:auto;
-  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
-  gap:30px
-}
-footer h3{font-size:14px;margin-bottom:15px}
-footer p,footer a{
-  color:var(--muted);font-size:13px;
-  line-height:2;display:block
-}
-footer a:hover{color:var(--cyan)}
-.copyright{
-  max-width:1350px;margin:27px auto 0;
-  padding-top:17px;border-top:1px solid var(--border);
-  color:#708098;font-size:12px;text-align:center
-}
-.toast{
-  position:fixed;bottom:22px;left:50%;
-  transform:translateX(-50%);
-  background:#183752;color:white;
-  border:1px solid #2c8cba;
-  padding:12px 20px;border-radius:8px;
-  z-index:500;display:none;font-size:13px
-}
-.toast.show{display:block}
-@media(max-width:1000px){
- .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .nav{gap:15px}.navlinks{gap:13px}
-}
-@media(max-width:700px){
- .topbar{padding:0 4%}
- .nav{min-height:65px;flex-wrap:wrap;gap:12px}
- .logo{font-size:21px}
- .menu-btn{display:block;margin-left:auto}
- .navlinks{
-  display:none;order:4;width:100%;
-  flex-direction:column;align-items:flex-start;
-  padding:12px 0
- }
- .navlinks.open{display:flex}
- .search{order:5;max-width:none;flex-basis:100%;margin:0}
- .navbtn{display:none}
- main{padding:18px 4% 45px}
- .hero{min-height:330px;padding:30px 22px}
- .hero:after{font-size:130px;right:2%;top:15%}
- .hero h1{font-size:37px}
- .featured-grid{grid-template-columns:1fr}
- .featured-main{min-height:200px}
- .featured-side{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
- .featured-small{min-height:125px;padding:13px}
- .game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .cover{height:125px;font-size:53px}
- .card-info{padding:10px}
- .card-info h3{font-size:13px}
- .card-bottom{flex-wrap:wrap}
- .promo{align-items:flex-start;flex-direction:column}
- .footer-inner{grid-template-columns:1fr 1fr}
-}
-@media(max-width:360px){
- .game-grid{grid-template-columns:1fr}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b1b">
+  <meta name="description" content="GameStear — One World. Endless Games. Discover and play browser games.">
+  <title>GameStear — One World. Endless Games.</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-<div class="topbar">
-  <span>Welcome to GameStear</span>
-  <span>Discover your next favorite game</span>
-</div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <a class="brand" href="#" data-page="home" aria-label="GameStear home">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="GameStear staircase S logo">
+        <defs><linearGradient id="stairs" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9faff"/><stop offset=".35" stop-color="#25d9ff"/><stop offset=".7" stop-color="#7665ff"/><stop offset="1" stop-color="#e05bff"/></linearGradient></defs>
+        <path d="M49 8H25v8h16v8H17v8h16v8H9v8h16v8h24v-8H33v-8h16v-8H33v-8h16z" fill="url(#stairs)" stroke="#e7fbff" stroke-opacity=".55" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <span>GAME<span class="brand-accent">STEAR</span><small>ONE WORLD. ENDLESS GAMES.</small></span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#" data-page="home" class="nav-link active">Home</a>
+      <a href="#" data-page="games" class="nav-link">Games</a>
+      <a href="#" data-page="categories" class="nav-link">Categories</a>
+      <a href="#" data-page="developers" class="nav-link">Developers</a>
+    </nav>
+    <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off"><kbd>/</kbd></label>
+    <div class="top-actions">
+      <button class="icon-btn" id="favoritesBtn" title="Favorites">♡<i id="favDot"></i></button>
+      <button class="icon-btn" id="notificationsBtn" title="Notifications">♧</button>
+      <button class="profile-btn" id="profileBtn"><span class="avatar">G</span><span>Guest</span></button>
+    </div>
+  </header>
 
-<header>
-<nav class="nav">
-  <a class="logo" href="#">
-    GAME<span>STEAR</span>
-    <small>ONE WORLD. ENDLESS GAMES.</small>
-  </a>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">EXPLORE</div>
+    <a href="#" data-page="home" class="side-link active">⌂ <span>Home</span></a>
+    <a href="#" data-page="games" class="side-link">▦ <span>All games</span></a>
+    <a href="#" data-page="categories" class="side-link">◈ <span>Categories</span></a>
+    <a href="#" data-page="favorites" class="side-link">♡ <span>Favorites</span></a>
+    <a href="#" data-page="recent" class="side-link">◷ <span>Recently played</span></a>
+    <div class="side-label side-space">YOUR SPACE</div>
+    <a href="#" data-page="profile" class="side-link">♙ <span>Player profile</span></a>
+    <a href="#" data-page="developers" class="side-link">⌘ <span>Developer portal</span></a>
+    <a href="#" data-page="owner" class="side-link">⚙ <span>Owner portal</span><em>Private demo</em></a>
+    <div class="sidebar-bottom"><div class="online-dot"></div><span>GameStear is ready to play</span><small>Prototype build · v0.1</small></div>
+  </aside>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-
-  <div class="navlinks" id="navLinks">
-    <a href="#store" class="active">STORE</a>
-    <a href="#discover">DISCOVER</a>
-    <a href="#categories">CATEGORIES</a>
-    <a href="#community">COMMUNITY</a>
-  </div>
-
-  <div class="search">
-    <input id="searchInput" type="search" placeholder="Search games...">
-    <span>⌕</span>
-  </div>
-
-  <button class="navbtn" id="accountBtn">Sign In</button>
-</nav>
-</header>
-
-<main id="store">
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO THE WORLD OF GAMING</div>
-    <h1>PLAY MORE.<br><span>DISCOVER MORE.</span></h1>
-    <p>
-      Explore exciting worlds, discover new adventures,
-      and find your next favorite game — all in one place.
-    </p>
-    <a href="#discover" class="primary-btn">Explore Games →</a>
-    <a href="#categories" class="secondary-btn">Browse Genres</a>
-  </div>
-</section>
-
-<section class="section" id="featured">
-  <div class="section-head">
-    <h2>Featured & Recommended</h2>
-    <a href="#discover">Explore more →</a>
-  </div>
-
-  <div class="featured-grid">
-    <div class="featured-main">
-      <div>
-        <div class="eyebrow">FEATURED GAME</div>
-        <h3>Adventure Awaits</h3>
-        <p>Find your next unforgettable gaming experience.</p>
+  <main class="main-content" id="mainContent">
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> YOUR NEXT FAVORITE GAME IS HERE</div>
+          <h1>Play beyond<br><span>the ordinary.</span></h1>
+          <p>Discover exciting worlds, beat your best scores, and find your next gaming obsession.</p>
+          <div class="hero-buttons"><button class="primary-btn" data-page="games">Explore games <b>↗</b></button><button class="ghost-btn" data-open-game="star-catcher">Play Star Catcher <b>▶</b></button></div>
+          <div class="hero-stats"><div><strong>01</strong><span>Featured original</span></div><div><strong>∞</strong><span>Worlds to explore</span></div><div><strong>FREE</strong><span>Play in browser</span></div></div>
+        </div>
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-star">✦</div><div class="hero-star star-two">✧</div>
+          <div class="hero-card"><div class="hero-card-top"><span>FEATURED GAME</span><span class="live-pill">● LIVE</span></div><div class="space-scene"><div class="planet"></div><div class="runner">✦</div><div class="track-line"></div></div><div class="hero-card-bottom"><div><b>STAR CATCHER</b><small>Run. Dodge. Collect.</small></div><button class="round-play" data-open-game="star-catcher">▶</button></div></div>
+          <div class="float-chip chip-left">✦ <b>NEW</b> adventure</div><div class="float-chip chip-right">⚡ Beat your best</div>
+        </div>
       </div>
-    </div>
-    <div class="featured-side">
-      <div class="featured-small">
-        <div><h3>Discover</h3><p>Explore new worlds.</p></div>
-      </div>
-      <div class="featured-small">
-        <div><h3>Play Your Way</h3><p>Games for every mood.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section" id="categories">
-  <div class="section-head">
-    <h2>Browse Categories</h2>
-  </div>
-  <div class="filterbar" id="filters">
-    <button class="filter active" data-category="All">All Games</button>
-    <button class="filter" data-category="Action">Action</button>
-    <button class="filter" data-category="Adventure">Adventure</button>
-    <button class="filter" data-category="Racing">Racing</button>
-    <button class="filter" data-category="Strategy">Strategy</button>
-    <button class="filter" data-category="Puzzle">Puzzle</button>
-    <button class="filter" data-category="Sports">Sports</button>
-  </div>
-</section>
+      <div class="category-strip" id="homeCategories"></div>
+      <section class="content-section">
+        <div class="section-heading"><div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>Featured games <span>✦</span></h2></div><button class="text-link" data-page="games">View all games ↗</button></div>
+        <div class="game-grid" id="featuredGrid"></div>
+      </section>
+      <section class="content-section">
+        <div class="section-heading"><div><div class="eyebrow">FIND YOUR NEXT CHALLENGE</div><h2>Trending now <span>↗</span></h2></div><span class="subtle">Popular picks in the GameStear universe</span></div>
+        <div class="game-grid compact-grid" id="trendingGrid"></div>
+      </section>
+      <section class="wide-banner"><div class="banner-icon">⌘</div><div><div class="eyebrow">HAVE A GAME TO SHARE?</div><h2>Bring your creation to GameStear.</h2><p>Meet players, showcase your work, and grow with our developer community.</p></div><button class="ghost-btn" data-page="developers">Visit Developer Portal ↗</button></section>
+    </section>
 
-<section class="section" id="discover">
-  <div class="section-head">
-    <h2>Explore the Store</h2>
-    <a href="#store">Back to top ↑</a>
-  </div>
-  <div class="game-grid" id="gameGrid"></div>
-</section>
+    <section class="page" id="page-games"><div class="page-heading"><div class="eyebrow">THE GAME LIBRARY</div><h1>Find your <span>next game.</span></h1><p>Choose a world, jump in, and make it yours.</p></div><div class="filter-row"><div class="filter-chips" id="gameFilters"></div><select id="sortSelect" aria-label="Sort games"><option value="featured">Featured first</option><option value="az">Name A–Z</option><option value="new">Newest first</option></select></div><div class="game-grid" id="allGamesGrid"></div></section>
 
-<section class="section" id="community">
-  <div class="promo">
-    <div>
-      <h2>Your gaming journey starts here.</h2>
-      <p>Discover games, build your wishlist and explore the GameStear universe.</p>
-    </div>
-    <button class="primary-btn" id="wishlistJump">My Wishlist ♡</button>
-  </div>
-</section>
+    <section class="page" id="page-categories"><div class="page-heading"><div class="eyebrow">PICK YOUR MOOD</div><h1>Explore <span>categories.</span></h1><p>From quick breaks to big challenges, there's a game for every moment.</p></div><div class="category-grid" id="categoryGrid"></div></section>
 
-<section class="section" id="wishlistSection" style="display:none">
-  <div class="section-head">
-    <h2>My Wishlist ♡</h2>
-    <button class="small-action" id="closeWishlist">Close</button>
-  </div>
-  <div class="game-grid" id="wishlistGrid"></div>
-</section>
-</main>
+    <section class="page" id="page-favorites"><div class="page-heading"><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1>Favorite <span>games.</span></h1><p>Your saved games, all in one place.</p></div><div class="game-grid" id="favoritesGrid"></div></section>
+    <section class="page" id="page-recent"><div class="page-heading"><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h1>Recently <span>played.</span></h1><p>Your latest adventures appear here on this device.</p></div><div class="game-grid" id="recentGrid"></div></section>
 
-<footer>
-<div class="footer-inner">
-  <div>
-    <div class="logo">GAME<span>STEAR</span></div>
-    <p>One World. Endless Games.</p>
-    <p>Discover a world of gaming adventures.</p>
-  </div>
-  <div>
-    <h3>EXPLORE</h3>
-    <a href="#store">Store</a>
-    <a href="#discover">Discover Games</a>
-    <a href="#categories">Categories</a>
-  </div>
-  <div>
-    <h3>GAMESTEAR</h3>
-    <a href="#community">Community</a>
-    <a href="#wishlistSection">Wishlist</a>
-    <a href="#store">About</a>
-  </div>
-  <div>
-    <h3>DEVELOPERS</h3>
-    <a href="#community">Developer Portal</a>
-    <a href="#community">Submit a Game</a>
-    <a href="#community">Support</a>
-  </div>
-</div>
-<div class="copyright">
-  © <span id="year"></span> GameStear. All rights reserved.
-  An independent gaming platform.
-</div>
-</footer>
+    <section class="page" id="page-profile"><div class="page-heading"><div class="eyebrow">PLAYER SPACE</div><h1>Your player <span>profile.</span></h1><p>This local demo profile is saved on this device.</p></div><div class="profile-panel"><div class="big-avatar">G</div><div><h2>Guest Player</h2><p>New explorer · Member since today</p><div class="profile-metrics"><span><b id="profilePlayed">0</b> Games played</span><span><b id="profileFavs">0</b> Favorites</span><span><b id="profileBest">0</b> Best score</span></div></div></div><div class="notice-card"><b>Account system — planned connection</b><p>Sign-in, cloud saves, public profiles, achievements, and cross-device sync need a secure backend. This prototype keeps demo data on your current device only.</p></div></section>
 
-<div class="modal" id="gameModal">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose">×</button>
-    <div class="modal-art" id="modalArt"></div>
-    <h2 id="modalTitle"></h2>
-    <p id="modalCategory"></p>
-    <p id="modalDescription" style="margin-top:12px"></p>
-    <div class="modal-buttons">
-      <button class="primary-btn" id="modalPlay">Explore Game</button>
-      <button class="secondary-btn" id="modalWish">♡ Add to Wishlist</button>
+    <section class="page" id="page-developers"><div class="page-heading"><div class="eyebrow">CREATE. SUBMIT. GROW.</div><h1>Developer <span>Portal.</span></h1><p>A home for creators who want to bring original browser games to GameStear.</p></div><div class="portal-grid"><div class="portal-card featured-portal"><div class="portal-symbol">⌘</div><h2>Share your game with the world.</h2><p>Prepare your HTML5 game for review. The future portal will support submissions, version updates, performance checks, and creator profiles.</p><button class="primary-btn" id="submissionBtn">Start a demo submission ↗</button></div><div class="portal-card"><div class="eyebrow">SUBMISSION CHECKLIST</div><h3>Before you submit</h3><ul class="check-list"><li>Original game or authorized content</li><li>Mobile and desktop controls tested</li><li>No harmful or deceptive behavior</li><li>Game title, description, and category</li><li>Thumbnail and clear instructions</li></ul></div></div><div class="notice-card"><b>Demo only</b><p>This page does not upload files or publish games yet. A secure backend, storage, moderation queue, and developer authentication must be connected before accepting real submissions.</p></div></section>
+
+    <section class="page" id="page-owner"><div class="page-heading"><div class="eyebrow">CONTROL CENTER</div><h1>Owner <span>Portal.</span></h1><p>Private management area preview.</p></div><div class="notice-card warning-card"><b>Private area preview</b><p>This is a visual prototype, not a secure admin login. Do not put real private data here. Authentication and server-side permissions are required before launch.</p></div><div class="admin-grid"><div class="admin-stat"><span>Games in demo</span><b>06</b><small>Sample catalog</small></div><div class="admin-stat"><span>Player accounts</span><b>—</b><small>Backend not connected</small></div><div class="admin-stat"><span>Pending reviews</span><b>—</b><small>Moderation not connected</small></div><div class="admin-stat"><span>Ad revenue</span><b>$0.00</b><small>No ads connected</small></div></div><div class="portal-card"><h3>Management modules</h3><div class="module-list"><span>Game catalog management <em>Planned</em></span><span>Developer submissions & moderation <em>Planned</em></span><span>Homepage sections & featured games <em>Planned</em></span><span>Player safety & reports <em>Planned</em></span><span>Analytics & monetization <em>Planned</em></span></div></div></section>
+  </main>
+
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-shell"><div class="game-top"><div><span class="eyebrow">GAMESTE﻿AR ORIGINAL</span><h2>Star Catcher</h2></div><div class="game-top-actions"><span class="score-label">SCORE <b id="scoreValue">0</b></span><button class="icon-btn" id="pauseBtn" title="Pause">Ⅱ</button><button class="icon-btn" id="fullscreenBtn" title="Fullscreen">⛶</button><button class="icon-btn close-game" id="closeGameBtn" title="Close">×</button></div></div>
+      <div class="canvas-wrap" id="canvasWrap"><canvas id="gameCanvas" width="900" height="520"></canvas><div class="game-start-screen" id="gameStartScreen"><div class="game-emblem">✦</div><div class="eyebrow">THE COSMIC RUN BEGINS</div><h2>Ready, runner?</h2><p>Switch lanes, avoid the glowing blocks, and collect stars.</p><button class="primary-btn" id="startGameBtn">Start running ▶</button><small>Desktop: ← → or A / D &nbsp; · &nbsp; Mobile: swipe left / right</small></div><div class="game-over-screen hidden" id="gameOverScreen"><div class="eyebrow">RUN COMPLETE</div><h2>Nice run!</h2><div class="final-score" id="finalScore">0</div><p>Keep practicing and beat your best score.</p><button class="primary-btn" id="restartGameBtn">Run again ↻</button></div><div class="touch-hint">SWIPE ◀ ▶ TO MOVE</div></div>
+      <div class="game-footer"><span>✦ Collect stars</span><span>◆ Avoid obstacles</span><span>⚡ Speed increases over time</span></div>
     </div>
   </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const games = [
- {
-  id:1,name:"Neon Horizon",category:"Racing",
-  icon:"🏎️",color:"linear-gradient(135deg,#075b81,#252b70)",
-  price:"Free",tag:"FEATURED",
-  description:"Race through futuristic cities and discover a world of high-speed challenges."
- },
- {
-  id:2,name:"Shadow Quest",category:"Adventure",
-  icon:"⚔️",color:"linear-gradient(135deg,#48276d,#172e50)",
-  price:"Free",tag:"POPULAR",
-  description:"Explore mysterious lands, solve challenges and begin an epic adventure."
- },
- {
-  id:3,name:"Cyber Strike",category:"Action",
-  icon:"🤖",color:"linear-gradient(135deg,#075a66,#16284e)",
-  price:"Free",tag:"NEW",
-  description:"Enter a futuristic world filled with action and exciting missions."
- },
- {
-  id:4,name:"Kingdom Tactics",category:"Strategy",
-  icon:"🏰",color:"linear-gradient(135deg,#74502c,#293a53)",
-  price:"Free",tag:"",
-  description:"Build your kingdom, plan your moves and develop your strategy."
- },
- {
-  id:5,name:"Puzzle Galaxy",category:"Puzzle",
-  icon:"🪐",color:"linear-gradient(135deg,#4a328b,#183a64)",
-  price:"Free",tag:"",
-  description:"Challenge your mind with puzzles in a colorful galaxy."
- },
- {
-  id:6,name:"Street Football",category:"Sports",
-  icon:"⚽",color:"linear-gradient(135deg,#166b49,#1b3656)",
-  price:"Free",tag:"",
-  description:"Enjoy a fun football experience and test your skills."
- },
- {
-  id:7,name:"Dragon World",category:"Adventure",
-  icon:"🐉",color:"linear-gradient(135deg,#8a342b,#35244f)",
-  price:"Free",tag:"",
-  description:"Discover a fantasy world full of legendary creatures and adventure."
- },
- {
-  id:8,name:"Turbo Drift",category:"Racing",
-  icon:"🏁",color:"linear-gradient(135deg,#925024,#29385c)",
-  price:"Free",tag:"",
-  description:"Take on thrilling tracks and enjoy exciting racing challenges."
- },
- {
-  id:9,name:"Battle Arena",category:"Action",
-  icon:"🛡️",color:"linear-gradient(135deg,#7a294b,#26345e)",
-  price:"Free",tag:"",
-  description:"Enter the arena and experience fast-paced action."
- },
- {
-  id:10,name:"Mystic Blocks",category:"Puzzle",
-  icon:"🧩",color:"linear-gradient(135deg,#235e91,#49347a)",
-  price:"Free",tag:"",
-  description:"Match, solve and explore a collection of clever puzzles."
- },
- {
-  id:11,name:"Empire Builder",category:"Strategy",
-  icon:"👑",color:"linear-gradient(135deg,#765b24,#263958)",
-  price:"Free",tag:"",
-  description:"Create your empire and make thoughtful strategic decisions."
- },
- {
-  id:12,name:"Goal Legends",category:"Sports",
-  icon:"🥅",color:"linear-gradient(135deg,#176b55,#173b54)",
-  price:"Free",tag:"",
-  description:"Step onto the field and enjoy a football-inspired challenge."
- }
-];
-
-let activeCategory="All";
-let currentGame=null;
-let searchTerm="";
-
-let wishlist=[];
-try{
- wishlist=JSON.parse(localStorage.getItem("gamestearWishlist")||"[]");
- if(!Array.isArray(wishlist))wishlist=[];
-}catch(e){wishlist=[]}
-
-const gameGrid=document.getElementById("gameGrid");
-const wishlistGrid=document.getElementById("wishlistGrid");
-const searchInput=document.getElementById("searchInput");
-const modal=document.getElementById("gameModal");
-
-function saveWishlist(){
- try{
-  localStorage.setItem("gamestearWishlist",JSON.stringify(wishlist));
- }catch(e){}
-}
-
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.classList.add("show");
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>{
-  toast.classList.remove("show");
- },2200);
-}
-
-function gameCard(game){
- const saved=wishlist.includes(game.id);
- return `
- <article class="game-card">
-  <div class="cover" style="background:${game.color}">
-   <span class="cover-icon">${game.icon}</span>
-   ${game.tag?`<span class="cover-tag">${game.tag}</span>`:""}
-  </div>
-  <div class="card-info">
-   <h3>${game.name}</h3>
-   <p>${game.category}</p>
-   <div class="card-bottom">
-    <span class="price">${game.price}</span>
-    <div class="card-actions">
-     <button class="small-action wishlist-btn ${saved?"saved":""}"
-      data-wish="${game.id}" aria-label="Add to wishlist">
-      ${saved?"♥":"♡"}
-     </button>
-     <button class="small-action" data-view="${game.id}">Details</button>
-    </div>
-   </div>
-  </div>
- </article>`;
-}
-
-function renderGames(){
- let filtered=games.filter(game=>{
-  const matchesCategory=activeCategory==="All"||
-   game.category===activeCategory;
-  const matchesSearch=game.name.toLowerCase().includes(searchTerm)||
-   game.category.toLowerCase().includes(searchTerm);
-  return matchesCategory&&matchesSearch;
- });
-
- gameGrid.innerHTML=filtered.length
-  ?filtered.map(gameCard).join("")
-  :'<div class="empty">No games found. Try another search.</div>';
-}
-
-function renderWishlist(){
- const selected=games.filter(game=>wishlist.includes(game.id));
- wishlistGrid.innerHTML=selected.length
-  ?selected.map(gameCard).join("")
-  :'<div class="empty">Your wishlist is empty. Explore games and add your favorites!</div>';
-}
-
-function toggleWishlist(id){
- if(wishlist.includes(id)){
-  wishlist=wishlist.filter(item=>item!==id);
-  showToast("Removed from your wishlist");
- }else{
-  wishlist.push(id);
-  showToast("Added to your wishlist!");
- }
- saveWishlist();
- renderGames();
- renderWishlist();
-
- if(currentGame&&currentGame.id===id){
-  document.getElementById("modalWish").textContent=
-   wishlist.includes(id)?"♥ Added to Wishlist":"♡ Add to Wishlist";
- }
-}
-
-function openGame(id){
- const game=games.find(item=>item.id===id);
- if(!game)return;
- currentGame=game;
- document.getElementById("modalArt").textContent=game.icon;
- document.getElementById("modalArt").style.background=game.color;
- document.getElementById("modalTitle").textContent=game.name;
- document.getElementById("modalCategory").textContent=
-  game.category+" • "+game.price;
- document.getElementById("modalDescription").textContent=game.description;
- document.getElementById("modalWish").textContent=
-  wishlist.includes(id)?"♥ Added to Wishlist":"♡ Add to Wishlist";
- modal.classList.add("show");
-}
-
-function closeModal(){
- modal.classList.remove("show");
-}
-
-document.getElementById("filters").addEventListener("click",event=>{
- const button=event.target.closest("[data-category]");
- if(!button)return;
- activeCategory=button.dataset.category;
- document.querySelectorAll(".filter").forEach(item=>{
-  item.classList.toggle("active",item===button);
- });
- renderGames();
-});
-
-searchInput.addEventListener("input",()=>{
- searchTerm=searchInput.value.trim().toLowerCase();
- renderGames();
-});
-
-gameGrid.addEventListener("click",event=>{
- const wish=event.target.closest("[data-wish]");
- const view=event.target.closest("[data-view]");
- if(wish)toggleWishlist(Number(wish.dataset.wish));
- if(view)openGame(Number(view.dataset.view));
-});
-
-wishlistGrid.addEventListener("click",event=>{
- const wish=event.target.closest("[data-wish]");
- const view=event.target.closest("[data-view]");
- if(wish)toggleWishlist(Number(wish.dataset.wish));
- if(view)openGame(Number(view.dataset.view));
-});
-
-document.getElementById("modalClose").addEventListener("click",closeModal);
-
-modal.addEventListener("click",event=>{
- if(event.target===modal)closeModal();
-});
-
-document.addEventListener("keydown",event=>{
- if(event.key==="Escape")closeModal();
-});
-
-document.getElementById("modalWish").addEventListener("click",()=>{
- if(currentGame)toggleWishlist(currentGame.id);
-});
-
-document.getElementById("modalPlay").addEventListener("click",()=>{
- showToast("Game coming soon! Playable games will be added in Phase 2.");
-});
-
-document.getElementById("wishlistJump").addEventListener("click",()=>{
- const section=document.getElementById("wishlistSection");
- section.style.display="block";
- renderWishlist();
- section.scrollIntoView({behavior:"smooth"});
-});
-
-document.getElementById("closeWishlist").addEventListener("click",()=>{
- document.getElementById("wishlistSection").style.display="none";
-});
-
-document.getElementById("accountBtn").addEventListener("click",()=>{
- showToast("Player accounts are planned for a future phase.");
-});
-
-document.getElementById("menuBtn").addEventListener("click",()=>{
- document.getElementById("navLinks").classList.toggle("open");
-});
-
-document.getElementById("navLinks").addEventListener("click",event=>{
- if(event.target.closest("a")){
-  document.getElementById("navLinks").classList.remove("open");
- }
-});
-
-document.getElementById("year").textContent=new Date().getFullYear();
-
-renderGames();
-renderWishlist();
-</script>
+  <div class="toast" id="toast"></div>
+  <footer class="site-footer"><span>© 2026 GameStear</span><span>One World. Endless Games.</span><span>Play fair · Be kind · Have fun</span></footer>
+  <script src="app.js"></script>
 </body>
 </html>
-
